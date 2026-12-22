@@ -1,0 +1,16 @@
+{
+  "name": "grievance-redressal-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack grievance redressal system for students, department staff and administrators",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c green,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "npm run build --prefix server",
+    "build:client": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": { "concurrently": "^10.1.0" }
+}
